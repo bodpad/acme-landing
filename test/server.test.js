@@ -22,6 +22,12 @@ test('home page is served', async () => {
   assert.match(await res.text(), /Widgets that just work/);
 });
 
+test('stylesheet is served as CSS', async () => {
+  const res = await fetch(`${base}/styles.css`);
+  assert.strictEqual(res.status, 200);
+  assert.match(res.headers.get('content-type'), /^text\/css/);
+});
+
 test('pricing page is served', async () => {
   const res = await fetch(`${base}/pricing.html`);
   assert.strictEqual(res.status, 200);
