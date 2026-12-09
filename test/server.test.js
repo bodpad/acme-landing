@@ -27,6 +27,11 @@ test('pricing page is served', async () => {
   assert.strictEqual(res.status, 200);
 });
 
+test('home page links to the pricing page', async () => {
+  const html = await (await fetch(`${base}/`)).text();
+  assert.match(html, /<a href="\/pricing\.html">Pricing<\/a>/);
+});
+
 test('subscribe accepts a valid email', async () => {
   const res = await fetch(`${base}/api/subscribe`, {
     method: 'POST',
