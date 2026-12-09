@@ -4,7 +4,7 @@ const subscribers = new Set();
 
 function isValidEmail(email) {
   if (typeof email !== 'string') return false;
-  return /^.+@.+\..+$/.test(email);
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
 function subscribe(email) {
