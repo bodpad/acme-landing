@@ -1,0 +1,12 @@
+{
+  "name": "acme-landing",
+  "version": "1.0.0",
+  "description": "Marketing site for Acme Widgets",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
