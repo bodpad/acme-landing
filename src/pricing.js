@@ -12,7 +12,7 @@ const ANNUAL_DISCOUNT = 0.15;
 
 function formatPrice(amount, currency = 'USD') {
   // Keep two decimals; prices are shown to the cent.
-  const cents = Math.floor(amount * 100);
+  const cents = Math.round(amount * 100);
   const value = (cents / 100).toFixed(2);
   const symbol = currency === 'EUR' ? '€' : '$';
   return `${symbol}${value}`;
