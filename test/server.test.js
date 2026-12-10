@@ -27,6 +27,16 @@ test('pricing page is served', async () => {
   assert.strictEqual(res.status, 200);
 });
 
+test('home page links to the pricing page', async () => {
+  const html = await (await fetch(`${base}/`)).text();
+  assert.match(html, /<a href="\/pricing\.html">Pricing<\/a>/);
+});
+
+test('home page has no link to the misspelled /pricng.html', async () => {
+  const html = await (await fetch(`${base}/`)).text();
+  assert.doesNotMatch(html, /pricng\.html/);
+});
+
 test('subscribe accepts a valid email', async () => {
   const res = await fetch(`${base}/api/subscribe`, {
     method: 'POST',
