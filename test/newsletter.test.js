@@ -16,6 +16,13 @@ test('refuses an address without a domain', () => {
   assert.strictEqual(newsletter.subscribe('ann@').ok, false);
 });
 
+test('refuses addresses containing whitespace', () => {
+  for (const email of ['jane doe@example.com', 'bob smith@acme.io', 'ann@exa mple.com', 'ann@example.com ', 'ann\t@example.com']) {
+    assert.strictEqual(newsletter.subscribe(email).ok, false, email);
+  }
+  assert.strictEqual(newsletter.count(), 0);
+});
+
 test('the same address twice is one subscriber', () => {
   newsletter.subscribe('ann@example.com');
   assert.strictEqual(newsletter.subscribe('ANN@example.com').alreadySubscribed, true);
