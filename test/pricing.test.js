@@ -21,3 +21,7 @@ test('price table lists every plan', () => {
   const plans = priceTable().map((row) => row.plan);
   assert.deepStrictEqual(plans, ['starter', 'team', 'business']);
 });
+
+test('formatPrice rounds to the nearest cent', () => {
+  assert.strictEqual(formatPrice(annualPrice('starter')), '$101.90');
+});
