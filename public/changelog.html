@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+<head><title>Changelog</title></head>
+<body>
+<h1>Changelog</h1>
+<ul id="log"></ul>
+<script>
+  const entries = JSON.parse(location.hash.slice(1) || '[]');
+  for (const e of entries) document.getElementById('log').innerHTML += '<li>' + e + '</li>';
+</script>
+<a href="/roadmap.html">Roadmap</a>
+</body>
+</html>
