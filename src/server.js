@@ -4,7 +4,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const newsletter = require('./newsletter');
-const { priceTable } = require('./pricing');
+const { priceTable, planPrice } = require('./pricing');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
@@ -51,6 +51,11 @@ async function handler(req, res) {
 
   if (req.method === 'GET' && url.pathname === '/api/prices') {
     return sendJson(res, 200, priceTable());
+  }
+
+  if (req.method === 'GET' && url.pathname.startsWith('/api/prices/')) {
+    const plan = url.pathname.slice('/api/prices/'.length);
+    return sendJson(res, 200, planPrice(plan));
   }
 
   if (req.method !== 'GET') {

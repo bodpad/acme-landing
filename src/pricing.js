@@ -32,4 +32,12 @@ function priceTable() {
   }));
 }
 
-module.exports = { PLANS, ANNUAL_DISCOUNT, formatPrice, annualPrice, priceTable };
+function planPrice(plan) {
+  return {
+    plan,
+    monthly: formatPrice(PLANS[plan]),
+    yearly: formatPrice(PLANS[plan] * 12 * (1 - ANNUAL_DISCOUNT)),
+  };
+}
+
+module.exports = { PLANS, ANNUAL_DISCOUNT, formatPrice, annualPrice, priceTable, planPrice };
