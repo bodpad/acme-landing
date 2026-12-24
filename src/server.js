@@ -3,8 +3,8 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const newsletter = require('./newsletter');
-const { priceTable } = require('./pricing');
+const { sendJson } = require('./http');
+const { handleApi } = require('./routes/api');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
@@ -15,43 +15,16 @@ const MIME = {
   '.svg': 'image/svg+xml',
 };
 
-function sendJson(res, status, body) {
-  res.writeHead(status, { 'Content-Type': 'application/json' });
-  res.end(JSON.stringify(body));
-}
-
 function serveFile(res, filePath) {
   const type = MIME[path.extname(filePath)] || 'text/html; charset=utf-8';
   res.writeHead(200, { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff' });
   fs.createReadStream(filePath).pipe(res);
 }
 
-function readBody(req) {
-  return new Promise((resolve, reject) => {
-    let data = '';
-    req.on('data', (chunk) => { data += chunk; });
-    req.on('end', () => resolve(data));
-    req.on('error', reject);
-  });
-}
-
 async function handler(req, res) {
   const url = new URL(req.url, 'http://localhost');
 
-  if (req.method === 'POST' && url.pathname === '/api/subscribe') {
-    let body;
-    try {
-      body = JSON.parse(await readBody(req));
-    } catch {
-      return sendJson(res, 400, { ok: false, error: 'Invalid JSON' });
-    }
-    const result = newsletter.subscribe(body.email);
-    return sendJson(res, result.ok ? 200 : 400, result);
-  }
-
-  if (req.method === 'GET' && url.pathname === '/api/prices') {
-    return sendJson(res, 200, priceTable());
-  }
+  if (await handleApi(req, res, url)) return;
 
   if (req.method !== 'GET') {
     return sendJson(res, 405, { error: 'Method not allowed' });
