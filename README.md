@@ -24,3 +24,10 @@ npm test
 | `src/server.js` | HTTP server: static files + `POST /api/subscribe` |
 | `src/pricing.js` | Plan prices, annual discount, price formatting |
 | `src/newsletter.js` | Email validation and the in-memory subscriber list |
+
+## Endpoints
+
+| Method | Path | Answer |
+|---|---|---|
+| `POST` | `/api/subscribe` | `{ ok }` or `{ ok: false, error }` |
+| `GET` | `/api/prices` | Plans with monthly and yearly prices |
